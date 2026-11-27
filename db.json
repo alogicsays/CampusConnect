@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "name": "Design for Everyday Life",
+      "date": "2027-02-12",
+      "time": "11:00 AM",
+      "venue": "Design Studio 2",
+      "category": "Academic",
+      "description": "A hands-on session on applying human-centred thinking to campus problems."
+    },
+    {
+      "id": "2",
+      "name": "Inter-College Debate Open",
+      "date": "2027-02-18",
+      "time": "9:30 AM",
+      "venue": "Tagore Auditorium",
+      "category": "Academic",
+      "description": "Teams from across the region debate this year's motion on technology and public life."
+    },
+    {
+      "id": "3",
+      "name": "Rhythm on the Lawn",
+      "date": "2027-02-21",
+      "time": "5:30 PM",
+      "venue": "Central Quadrangle",
+      "category": "Arts & Culture",
+      "description": "An early-evening showcase of student bands, spoken word and acoustic sets."
+    },
+    {
+      "id": "4",
+      "name": "Build Your First Portfolio",
+      "date": "2027-02-25",
+      "time": "2:00 PM",
+      "venue": "Career Resource Centre",
+      "category": "Career",
+      "description": "Practical guidance for presenting your work, experience and strengths to employers."
+    },
+    {
+      "id": "5",
+      "name": "Campus Clean-Up Drive",
+      "date": "2027-03-01",
+      "time": "7:30 AM",
+      "venue": "North Gate",
+      "category": "Community",
+      "description": "Join student volunteers for a focused morning of care for our shared spaces."
+    },
+    {
+      "id": "6",
+      "name": "Badminton Doubles Social",
+      "date": "2027-03-05",
+      "time": "4:00 PM",
+      "venue": "Indoor Sports Complex",
+      "category": "Sports & Wellness",
+      "description": "A friendly doubles meet for all levels. Bring a partner or we will match you."
+    }
+  ],
+  "registrations": [
+    {
+      "id": "1",
+      "name": "Ananya Rao",
+      "email": "ananya.rao@campus.edu",
+      "mobile": "9876543210",
+      "eventName": "Design for Everyday Life",
+      "participants": 1,
+      "status": "Registered"
+    },
+    {
+      "id": "2",
+      "name": "Kabir Mehta",
+      "email": "kabir.mehta@campus.edu",
+      "mobile": "9123456789",
+      "eventName": "Rhythm on the Lawn",
+      "participants": 2,
+      "status": "Pending"
+    },
+    {
+      "participants": 1,
+      "eventName": "Design for Everyday Life",
+      "name": "Amulya",
+      "email": "abc123@gmail.com",
+      "mobile": "9999999999",
+      "status": "Registered",
+      "id": "eQ7uRQQ"
+    }
+  ]
+}

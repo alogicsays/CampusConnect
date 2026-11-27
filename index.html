@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect | College Events</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body ng-controller="MainController">
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#" ng-click="setView('home')"><img class="brand-mark" src="images/campusconnect-mark.svg" alt="" width="32" height="32"><span>CampusConnect</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#" ng-click="setView('home')">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events" ng-click="setView('home')">Explore Events</a></li>
+          <li class="nav-item"><a class="nav-link admin-nav" href="#" ng-click="setView('admin')">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section ng-show="view === 'home'">
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center gy-4 gx-lg-5">
+            <div class="col-lg-5">
+              <p class="eyebrow">STUDENT LIFE · {{ currentSemester }}</p>
+              <p class="hero-intro">Explore workshops, competitions, performances and events happening around campus.</p>
+              <p class="hero-availability"><span data-count="{{ events.length }}">{{ events.length }}</span> events currently open for registration</p>
+              <a class="hero-explore-link" href="#events">Explore events <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="col-lg-7">
+              <div id="campusCarousel" class="carousel slide hero-carousel" data-bs-touch="true" data-bs-interval="false">
+                <div class="carousel-inner">
+                  <div class="carousel-item active"><img src="images/campus-event.jpg" class="d-block w-100" alt="Students attending an outdoor university involvement fair" width="1600" height="1067"></div>
+                  <div class="carousel-item"><img src="images/campus-culture.jpg" class="d-block w-100" alt="Students taking part in a university cultural showcase" width="2038" height="1360"></div>
+                  <div class="carousel-item"><img src="images/campus-performance.jpg" class="d-block w-100" alt="Students performing at a campus cultural event" width="1280" height="853"></div>
+                  <div class="carousel-item"><img src="images/campus-concert.webp" class="d-block w-100" alt="Students performing at a university singing event"></div>
+                </div>
+                <div class="hero-carousel-controls" aria-label="Carousel controls">
+                  <button type="button" class="carousel-nav" data-bs-target="#campusCarousel" data-bs-slide="prev" aria-label="Previous photo">←</button>
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#campusCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Photo 1"></button>
+                    <button type="button" data-bs-target="#campusCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+                    <button type="button" data-bs-target="#campusCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+                    <button type="button" data-bs-target="#campusCarousel" data-bs-slide-to="3" aria-label="Photo 4"></button>
+                  </div>
+                  <button type="button" class="carousel-nav" data-bs-target="#campusCarousel" data-bs-slide="next" aria-label="Next photo">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container event-area" id="events">
+        <div class="section-heading">
+          <div><p class="eyebrow">WHAT'S ON</p><h2>Upcoming events</h2></div>
+          <p class="section-intro">Use a keyword or category to find your next campus experience.</p>
+        </div>
+        <div class="filter-bar row g-3 align-items-center">
+          <div class="col-md-7"><label class="visually-hidden" for="searchEvents">Search events</label><input id="searchEvents" class="form-control" type="search" ng-model="searchText" placeholder="Search by event, venue or keyword"></div>
+          <div class="col-md-5"><label class="visually-hidden" for="categoryFilter">Filter by category</label><select id="categoryFilter" class="form-select" ng-model="selectedCategory"><option value="">All categories</option><option ng-repeat="category in categories" value="{{category}}">{{category}}</option></select></div>
+        </div>
+        <div class="alert alert-danger mt-4" ng-if="errorMessage">{{ errorMessage }}</div>
+        <div class="loading-message" ng-show="loading">Loading events from the campus calendar…</div>
+        <div class="row g-4" ng-hide="loading">
+          <div class="col-md-6 col-xl-4" ng-repeat="event in events | filter:eventSearch">
+            <article class="event-card h-100">
+              <div class="event-card-photo" aria-hidden="true">
+                <img ng-if="$index % 4 === 0" src="images/campus-event.jpg" alt="">
+                <img ng-if="$index % 4 === 1" src="images/campus-culture.jpg" alt="">
+                <img ng-if="$index % 4 === 2" src="images/campus-performance.jpg" alt="">
+                <img ng-if="$index % 4 === 3" src="images/campus-concert.webp" alt="">
+              </div>
+              <div class="card-topline"><span class="category-tag">{{ event.category }}</span><span class="date-label">{{ event.date | date:'MMM d' }}</span></div>
+              <h3>{{ event.name }}</h3>
+              <p class="event-meta">{{ event.time }} · {{ event.venue }}</p>
+              <p class="event-description">{{ event.description }}</p>
+              <button class="btn btn-accent mt-auto" ng-click="openRegistration(event)">Register <span aria-hidden="true">→</span></button>
+            </article>
+          </div>
+        </div>
+        <div class="empty-state" ng-if="!loading && (events | filter:eventSearch).length === 0">No events match that search. Try another keyword or category.</div>
+      </section>
+
+      <section class="registration-section" id="register">
+        <div class="container"><div class="row justify-content-between g-5">
+          <div class="col-lg-4"><p class="eyebrow">RESERVE YOUR PLACE</p><h2>Event registration</h2><p>Registration takes less than a minute. Your confirmation will appear immediately after submitting.</p><div class="selected-event" ng-if="registration.eventName"><span>Selected event</span><strong>{{ registration.eventName }}</strong></div></div>
+          <div class="col-lg-7">
+            <form name="registrationForm" novalidate ng-submit="submitRegistration(registrationForm)" class="form-panel">
+              <div class="alert alert-success" ng-show="registrationSuccess">{{ registrationSuccess }}</div>
+              <div class="alert alert-danger" ng-show="registrationError">{{ registrationError }}</div>
+              <div class="row g-3">
+                <div class="col-md-6"><label for="regName" class="form-label">Name</label><input id="regName" name="name" class="form-control" type="text" ng-model="registration.name" required><small class="field-error" ng-show="registrationForm.name.$touched && registrationForm.name.$invalid">Please enter your name.</small></div>
+                <div class="col-md-6"><label for="regEmail" class="form-label">Email</label><input id="regEmail" name="email" class="form-control" type="email" ng-model="registration.email" required><small class="field-error" ng-show="registrationForm.email.$touched && registrationForm.email.$invalid">Enter a valid email address.</small></div>
+                <div class="col-md-6"><label for="regMobile" class="form-label">Mobile Number</label><input id="regMobile" name="mobile" class="form-control" type="tel" ng-model="registration.mobile" ng-pattern="/^[0-9]{10}$/" required><small class="field-error" ng-show="registrationForm.mobile.$touched && registrationForm.mobile.$invalid">Enter a 10-digit mobile number.</small></div>
+                <div class="col-md-6"><label for="regEvent" class="form-label">Event Name</label><select id="regEvent" name="eventName" class="form-select" ng-model="registration.eventName" required><option value="" disabled>Select an event</option><option ng-repeat="event in events" value="{{event.name}}">{{event.name}}</option></select><small class="field-error" ng-show="registrationForm.eventName.$touched && registrationForm.eventName.$invalid">Please select an event.</small></div>
+                <div class="col-md-6"><label for="regParticipants" class="form-label">Number of Participants</label><input id="regParticipants" name="participants" class="form-control" type="number" min="1" max="10" ng-model="registration.participants" required><small class="field-error" ng-show="registrationForm.participants.$touched && registrationForm.participants.$invalid">Enter between 1 and 10 participants.</small></div>
+              </div>
+              <button class="btn btn-accent mt-4" type="submit" ng-disabled="submitting">{{ submitting ? 'Saving registration…' : 'Complete registration' }}</button>
+            </form>
+          </div>
+        </div></div>
+      </section>
+    </section>
+
+    <section class="admin-page container" ng-show="view === 'admin'">
+      <div class="admin-header"><div><p class="eyebrow">CAMPUSCONNECT ADMIN</p><h1>Event management</h1><p>Maintain the event calendar and review incoming registrations.</p></div><button class="btn btn-outline-dark" ng-click="setView('home')">← Back to site</button></div>
+      <div class="alert alert-success" ng-show="adminSuccess">{{ adminSuccess }}</div><div class="alert alert-danger" ng-show="adminError">{{ adminError }}</div>
+      <div class="row g-4">
+        <div class="col-xl-4"><section class="admin-card"><div class="admin-card-title"><h2>{{ editingEvent ? 'Edit event' : 'Add an event' }}</h2><button class="btn btn-link" ng-show="editingEvent" ng-click="cancelEdit()">Cancel</button></div>
+          <form name="eventForm" novalidate ng-submit="saveEvent(eventForm)"><label class="form-label">Event Name</label><input name="eventName" class="form-control mb-3" ng-model="eventDraft.name" required><label class="form-label">Date</label><input name="eventDate" class="form-control mb-3" type="text" placeholder="YYYY-MM-DD" ng-model="eventDraft.date" required><label class="form-label">Time</label><input class="form-control mb-3" ng-model="eventDraft.time" placeholder="e.g. 10:00 AM" required><label class="form-label">Venue</label><input class="form-control mb-3" ng-model="eventDraft.venue" required><label class="form-label">Category</label><select class="form-select mb-3" ng-model="eventDraft.category" required><option value="" disabled>Select category</option><option ng-repeat="category in categories" value="{{category}}">{{category}}</option></select><label class="form-label">Description</label><textarea class="form-control mb-3" rows="3" ng-model="eventDraft.description" required></textarea><small class="field-error d-block mb-3" ng-show="eventForm.$submitted && eventForm.$invalid">Please complete all event details.</small><button class="btn btn-accent w-100" type="submit" ng-disabled="savingEvent">{{ savingEvent ? 'Saving…' : (editingEvent ? 'Update event' : 'Add event') }}</button></form>
+        </section></div>
+        <div class="col-xl-8"><section class="admin-card"><h2>All events <span class="count-badge">{{ events.length }}</span></h2><div class="table-responsive"><table class="table admin-table"><thead><tr><th>Event</th><th>Date & venue</th><th>Category</th><th class="text-end">Actions</th></tr></thead><tbody><tr ng-repeat="event in events"><td><strong>{{event.name}}</strong><small>{{event.description}}</small></td><td>{{event.date | date:'MMM d, y'}}<small>{{event.time}} · {{event.venue}}</small></td><td><span class="category-tag">{{event.category}}</span></td><td class="text-end action-buttons"><button class="btn btn-sm btn-outline-dark" ng-click="editEvent(event)">Edit</button><button class="btn btn-sm btn-outline-danger" ng-click="deleteEvent(event)">Delete</button></td></tr><tr ng-if="events.length === 0"><td colspan="4" class="text-center py-4">No events yet.</td></tr></tbody></table></div></section>
+        <section class="admin-card mt-4"><h2>Registrations <span class="count-badge">{{ registrations.length }}</span></h2><div class="loading-message" ng-show="loadingRegistrations">Loading registrations…</div><div class="table-responsive" ng-hide="loadingRegistrations"><table class="table admin-table"><thead><tr><th>Name</th><th>Event</th><th>Contact</th><th>People</th><th>Status</th></tr></thead><tbody><tr ng-repeat="record in registrations"><td><strong>{{record.name}}</strong></td><td>{{record.eventName}}</td><td>{{record.email}}<small>{{record.mobile}}</small></td><td>{{record.participants}}</td><td><span class="status-badge" ng-if="record.status === 'Registered'">Registered</span><span class="status-pending" ng-if="record.status === 'Pending'">Pending</span></td></tr><tr ng-if="registrations.length === 0"><td colspan="5" class="text-center py-4">No registrations have been submitted.</td></tr></tbody></table></div></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">CampusConnect <span>·</span> Student events, made simpler.</div></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="js/app.js"></script><script src="js/services.js"></script><script src="js/controllers.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

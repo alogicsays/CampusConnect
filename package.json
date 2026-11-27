@@ -1,0 +1,12 @@
+{
+  "name": "campusconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AngularJS 1.x event management and registration portal",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000 --static ."
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}
